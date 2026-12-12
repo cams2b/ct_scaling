@@ -4,7 +4,7 @@ Code for pretraining a 3D ViT on CT volumes with a CLIP objective against frozen
 
 ## Model weights
 
-Weights for the models on the compute-optimal frontier will be released once hosting storage is secured.
+Please contact the authors regarding distribution of model weights.
 
 ## Repository
 
@@ -65,3 +65,23 @@ python linear_probe.py
 ```
 
 The tables (`.csv` or `.xlsx`) hold a `pt_path` column and one 0/1 column per task, with -1 for a missing label. For CT-RATE, which has several reconstructions per study, set `STUDY_COL = "study"` to keep one volume per study, as in the paper. The regularization strength is selected on validation AUC and the selected probe is also scored on the test table when `TEST_PATH` is set. The script prints the AUC per task and the mean AUC.
+
+## Acknowledgements
+
+Pretraining data:
+- [Penn Medicine BioBank](https://pmbb.med.upenn.edu/)
+- [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE)
+- [Merlin](https://github.com/StanfordMIMI/Merlin)
+- [INSPECT](https://github.com/som-shahlab/INSPECT_public)
+- [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse)
+
+Linear-probe evaluation only:
+- [RAD-ChestCT](https://zenodo.org/records/6406114)
+
+Models and software:
+- [timm](https://github.com/huggingface/pytorch-image-models): EVA vision transformer layers the 3D encoder is built on
+- [EVA](https://github.com/baaivision/EVA): vision transformer architecture
+- [OpenCLIP](https://github.com/mlfoundations/open_clip): CLIP loss and distributed feature gathering
+- [Qwen3-Embedding-8B](https://huggingface.co/Qwen/Qwen3-Embedding-8B): frozen report encoder
+- [Pillar-0](https://github.com/YalaLab/pillar-0): cached frozen-text-encoder recipe
+- [PyTorch](https://pytorch.org/), [Hugging Face Transformers](https://github.com/huggingface/transformers) and [Accelerate](https://github.com/huggingface/accelerate), [SimpleITK](https://simpleitk.org/), [scikit-learn](https://scikit-learn.org/)
