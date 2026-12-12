@@ -89,4 +89,4 @@ We also thank the developers of the following code and models, which inspired an
 - [EVA](https://github.com/baaivision/EVA): vision transformer architecture
 - [OpenCLIP](https://github.com/mlfoundations/open_clip): CLIP loss and distributed feature gathering
 - [Qwen3-Embedding-8B](https://huggingface.co/Qwen/Qwen3-Embedding-8B): frozen report encoder
-- [Pillar-0](https://github.com/YalaLab/pillar-0): cached frozen-text-encoder recipe
+- [Pillar-0](https://yalalab.github.io/pillar-0/): cached frozen-text-encoder recipe
