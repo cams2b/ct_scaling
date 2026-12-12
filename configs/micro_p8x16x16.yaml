@@ -1,0 +1,54 @@
+experiment:
+  name: micro_p8x16x16
+  output_path: path/to/output_dir
+
+data:
+  train_manifest: path/to/train_manifest.xlsx
+  val_loss_manifest: path/to/val_manifest.xlsx
+  hu_clip: [-1000, 1000]
+  random_crop: true
+  random_crop_p: 0.5
+  hu_jitter: true
+  hu_jitter_p: 0.5
+  hu_jitter_scale: 0.05
+  hu_jitter_shift: 5.0
+  subject_disjoint_batches: true
+
+model:
+  projection_dim: 1024
+  txt_emb_dim: 4096
+  txt_proj_type: mlp
+  logit_scale_init: 2.6593
+  vision:
+    name: micro
+    in_channels: 1
+    image_size: [160, 384, 384]
+    patch_size: [8, 16, 16]
+    grad_checkpointing: true
+    drop_path_rate: 0.05
+    proj_drop_rate: 0.1
+    attn_drop_rate: 0.1
+    rope_temperature: 8.0
+
+training:
+  seed: 0
+  samples_seen: 2750000
+  n_evals: 5
+  checkpoint_every_steps: 500
+  resume: true
+  batch_size: 64
+  learning_rate: 1.0e-4
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-6
+  weight_decay: 0.2
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+  use_amp: true
+  accumulation_steps: 1
+  num_workers: 8
+
+wandb:
+  enabled: false
+  project: your_project
+  entity: your_entity
